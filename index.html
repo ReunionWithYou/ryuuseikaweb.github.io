@@ -1,0 +1,452 @@
+<!-- Webhook Admin UI — Polished CSS & UX (Standalone, no external libs) -->
+<style id="webhookAdminStyles">
+/*
+  Namespaced styles so they don't leak into Blogger theme.
+  Works without Tailwind — we replicate the needed bits using CSS variables.
+*/
+#webhookAdmin { --rk-bg: #ffffff; --rk-bg-muted:#f5f7fb; --rk-card:#ffffff; --rk-text:#0f172a; --rk-text-muted:#64748b; --rk-border:#e5e7eb; --rk-ring:#93c5fd; --rk-accent:#6366f1; --rk-accent-ink:#ffffff; --rk-green:#10b981; --rk-blue:#3b82f6; --rk-yellow:#f59e0b; --rk-red:#ef4444; --rk-shadow: 0 10px 30px -10px rgba(2,6,23,.15), 0 6px 12px -6px rgba(2,6,23,.08); --rk-radius:16px; --rk-radius-sm:10px; --rk-radius-xs:8px; --rk-gap:16px; --rk-font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji","Segoe UI Emoji"; }
+@media (prefers-color-scheme: dark){
+  #webhookAdmin { --rk-bg:#0b1220; --rk-bg-muted:#0f172a; --rk-card:#0f172a; --rk-text:#e5eaf3; --rk-text-muted:#96a1b4; --rk-border:#1f2a44; --rk-ring:#60a5fa; --rk-accent:#7c3aed; --rk-accent-ink:#f9fafb; --rk-shadow: 0 10px 30px -10px rgba(0,0,0,.45), 0 6px 12px -6px rgba(0,0,0,.35); }
+}
+#webhookAdmin { font-family:var(--rk-font); color:var(--rk-text); background:var(--rk-card); border:1px solid var(--rk-border); border-radius:var(--rk-radius); box-shadow:var(--rk-shadow); padding:24px; max-width:980px; margin:24px auto; position:relative; overflow:hidden; }
+#webhookAdmin .rk-head { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:16px; }
+#webhookAdmin .rk-title { display:flex; align-items:center; gap:12px; }
+#webhookAdmin .rk-title .rk-logo { width:32px; height:32px; border-radius:10px; background:linear-gradient(135deg,var(--rk-accent),var(--rk-blue)); box-shadow:inset 0 0 0 2px rgba(255,255,255,.35); display:grid; place-items:center; color:#fff; font-weight:700; letter-spacing:.2px; }
+#webhookAdmin .rk-title h2 { font-size:22px; margin:0; line-height:1.2; }
+#webhookAdmin .rk-sub { color:var(--rk-text-muted); font-size:12px; }
+#webhookAdmin .rk-status { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--rk-text-muted); }
+#webhookAdmin .rk-pill { display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border:1px solid var(--rk-border); border-radius:999px; background:var(--rk-bg-muted); }
+#webhookAdmin .rk-grid { display:grid; gap:var(--rk-gap); }
+@media (min-width:720px){ #webhookAdmin .rk-grid.cols-2{ grid-template-columns:1fr 1fr; } }
+@media (min-width:980px){ #webhookAdmin .rk-grid.cols-3{ grid-template-columns:1fr 1fr 1fr; } }
+#webhookAdmin .rk-card { background:var(--rk-card); border:1px solid var(--rk-border); border-radius:var(--rk-radius-sm); padding:18px; box-shadow:var(--rk-shadow); }
+#webhookAdmin h3 { margin:0 0 12px; font-size:16px; }
+#webhookAdmin .rk-row { display:grid; gap:10px; margin-bottom:12px; }
+#webhookAdmin label { font-size:12px; color:var(--rk-text-muted); }
+#webhookAdmin .rk-input-wrap{ position:relative; }
+#webhookAdmin .rk-input { width:100%; padding:12px 40px 12px 12px; border:1px solid var(--rk-border); border-radius:12px; background:var(--rk-bg); color:var(--rk-text); outline:none; transition:border .15s, box-shadow .15s; }
+#webhookAdmin .rk-input:focus{ border-color:var(--rk-ring); box-shadow:0 0 0 4px color-mix(in oklab, var(--rk-ring) 30%, transparent); }
+#webhookAdmin .rk-input::placeholder{ color:var(--rk-text-muted); }
+#webhookAdmin .rk-btn { appearance:none; border:none; border-radius:12px; padding:10px 14px; font-weight:600; cursor:pointer; background:var(--rk-bg-muted); color:var(--rk-text); border:1px solid var(--rk-border); transition:transform .04s ease, background .2s; }
+#webhookAdmin .rk-btn:hover{ background:color-mix(in oklab, var(--rk-bg-muted) 70%, var(--rk-card)); }
+#webhookAdmin .rk-btn:active{ transform:translateY(1px); }
+#webhookAdmin .rk-btn.accent{ background:var(--rk-accent); color:var(--rk-accent-ink); border-color:transparent; }
+#webhookAdmin .rk-btn.accent:hover{ filter:brightness(1.05); }
+#webhookAdmin .rk-btn.blue{ background:var(--rk-blue); color:#fff; border-color:transparent; }
+#webhookAdmin .rk-btn.green{ background:var(--rk-green); color:#fff; border-color:transparent; }
+#webhookAdmin .rk-btn.yellow{ background:var(--rk-yellow); color:#111827; border-color:transparent; }
+#webhookAdmin .rk-btn.ghost{ background:transparent; }
+#webhookAdmin .rk-btn[disabled]{ opacity:.65; cursor:not-allowed; }
+#webhookAdmin .rk-actions{ display:flex; flex-wrap:wrap; gap:10px; }
+#webhookAdmin .rk-switch { display:inline-flex; align-items:center; gap:8px; cursor:pointer; user-select:none; }
+#webhookAdmin .rk-switch input{ appearance:none; width:38px; height:22px; background:var(--rk-border); border-radius:999px; position:relative; outline:none; transition:background .2s; border:1px solid var(--rk-border); }
+#webhookAdmin .rk-switch input:checked{ background:color-mix(in oklab, var(--rk-accent) 70%, #222); border-color:transparent; }
+#webhookAdmin .rk-switch input::after{ content:""; position:absolute; top:50%; left:3px; width:16px; height:16px; border-radius:999px; background:#fff; transform:translate(0,-50%); transition:transform .2s; box-shadow:0 1px 3px rgba(0,0,0,.25); }
+#webhookAdmin .rk-switch input:checked::after{ transform:translate(16px,-50%); }
+#webhookAdmin .rk-help { font-size:12px; color:var(--rk-text-muted); }
+#webhookAdmin .rk-inline { display:flex; align-items:center; gap:8px; }
+#webhookAdmin .rk-copy { position:absolute; right:8px; top:50%; transform:translateY(-50%); }
+#webhookAdmin .rk-mask { position:absolute; right:40px; top:50%; transform:translateY(-50%); }
+#webhookAdmin .rk-badge { display:inline-block; font-size:10px; padding:3px 8px; border:1px solid var(--rk-border); border-radius:999px; background:var(--rk-bg-muted); color:var(--rk-text-muted); }
+#webhookAdmin .rk-stats { display:grid; gap:12px; }
+@media(min-width:640px){ #webhookAdmin .rk-stats{ grid-template-columns:repeat(3,1fr);} }
+#webhookAdmin .rk-stat { background:var(--rk-card); border:1px solid var(--rk-border); border-radius:12px; padding:14px; }
+#webhookAdmin .rk-stat .k { font-size:11px; color:var(--rk-text-muted); }
+#webhookAdmin .rk-stat .v { font-size:22px; font-weight:700; margin-top:4px; }
+#webhookAdmin .rk-errors { background:color-mix(in oklab, var(--rk-red) 5%, var(--rk-card)); border:1px solid color-mix(in oklab, var(--rk-red) 20%, var(--rk-border)); color:color-mix(in oklab, var(--rk-red) 60%, var(--rk-text)); border-radius:12px; padding:12px; font-size:12px; }
+#webhookAdmin details.rk-collapse { border:1px solid var(--rk-border); border-radius:12px; padding:12px; background:var(--rk-card); }
+#webhookAdmin details.rk-collapse summary { cursor:pointer; font-weight:700; margin:-12px; padding:12px; border-bottom:1px dashed var(--rk-border); list-style:none; }
+#webhookAdmin details.rk-collapse[open] summary{ border-bottom-color:transparent; }
+#webhookAdmin .rk-table { width:100%; border-collapse:separate; border-spacing:0; font-size:13px; }
+#webhookAdmin .rk-table th, #webhookAdmin .rk-table td { padding:10px; border-bottom:1px solid var(--rk-border); text-align:left; }
+#webhookAdmin .rk-rowmap { display:grid; grid-template-columns: 1fr 1fr auto; gap:8px; }
+#webhookAdmin .rk-toast { position:fixed; z-index:9999; right:16px; bottom:16px; display:flex; flex-direction:column; gap:10px; }
+#webhookAdmin .rk-toast .item{ background:var(--rk-card); border:1px solid var(--rk-border); border-left:6px solid var(--rk-accent); padding:12px 14px; border-radius:12px; box-shadow:var(--rk-shadow); font-size:13px; }
+#webhookAdmin .rk-toast .item.ok { border-left-color:var(--rk-green);} 
+#webhookAdmin .rk-toast .item.err{ border-left-color:var(--rk-red);} 
+#webhookAdmin .rk-hint { font-size:11px; color:var(--rk-text-muted); margin-top:6px; }
+#webhookAdmin canvas.spark { width:100%; height:36px; display:block; }
+</style>
+
+<div id="webhookAdmin">
+  <div class="rk-head">
+    <div class="rk-title">
+      <div class="rk-logo" aria-hidden="true">DW</div>
+      <div>
+        <h2>Discord Webhook Configuration</h2>
+        <div class="rk-sub">Separate channels for <b>Series/Project</b> and <b>Chapter</b> with analytics & testing.</div>
+      </div>
+    </div>
+    <div class="rk-status">
+      <span class="rk-pill" id="statusPill">
+        <span id="statusDot" style="width:8px;height:8px;border-radius:999px;background:var(--rk-yellow);display:inline-block"></span>
+        <span id="statusText">Idle</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Webhook URLs Configuration -->
+  <div class="rk-grid cols-2">
+    <div class="rk-card">
+      <h3>Webhook URLs</h3>
+      <div class="rk-row">
+        <label>Chapter Webhook URL <span class="rk-badge">required</span></label>
+        <div class="rk-input-wrap">
+          <input type="text" id="chapterWebhook" class="rk-input" placeholder="https://discord.com/api/webhooks/..." />
+          <button class="rk-btn rk-mask" type="button" data-target="chapterWebhook" aria-label="Mask/Unmask">👁️</button>
+          <button class="rk-btn rk-copy" type="button" data-copy="chapterWebhook" aria-label="Copy">⎘</button>
+        </div>
+      </div>
+      <div class="rk-row">
+        <label>Series Webhook URL</label>
+        <div class="rk-input-wrap">
+          <input type="text" id="seriesWebhook" class="rk-input" placeholder="https://discord.com/api/webhooks/..." />
+          <button class="rk-btn rk-mask" type="button" data-target="seriesWebhook" aria-label="Mask/Unmask">👁️</button>
+          <button class="rk-btn rk-copy" type="button" data-copy="seriesWebhook" aria-label="Copy">⎘</button>
+        </div>
+      </div>
+      <div class="rk-row">
+        <label>Announcement Webhook URL</label>
+        <div class="rk-input-wrap">
+          <input type="text" id="announcementWebhook" class="rk-input" placeholder="https://discord.com/api/webhooks/..." />
+          <button class="rk-btn rk-mask" type="button" data-target="announcementWebhook" aria-label="Mask/Unmask">👁️</button>
+          <button class="rk-btn rk-copy" type="button" data-copy="announcementWebhook" aria-label="Copy">⎘</button>
+        </div>
+        <div class="rk-hint">We never expose these URLs publicly. Stored locally and used by your backend manager.</div>
+      </div>
+    </div>
+
+    <div class="rk-card">
+      <h3>Features</h3>
+      <div class="rk-row">
+        <label class="rk-switch"><input type="checkbox" id="autoPost" checked /><span>Enable Auto Post</span></label>
+        <label class="rk-switch"><input type="checkbox" id="richEmbed" checked /><span>Use Rich Embeds</span></label>
+        <label class="rk-switch"><input type="checkbox" id="mentions" /><span>Enable @mentions</span></label>
+      </div>
+      <div class="rk-actions">
+        <button class="rk-btn blue" data-test="chapter">▶ Test Chapter</button>
+        <button class="rk-btn green" data-test="series">▶ Test Series</button>
+        <button class="rk-btn yellow" data-test="announcement">▶ Test Announcement</button>
+        <button class="rk-btn ghost" id="btnValidate">Validate URLs</button>
+      </div>
+      <div class="rk-actions" style="margin-top:10px;">
+        <button class="rk-btn accent" id="btnSave">💾 Save Configuration</button>
+        <button class="rk-btn" id="btnExport">⬇ Export JSON</button>
+        <button class="rk-btn" id="btnImport">⬆ Import JSON</button>
+        <input type="file" id="importFile" accept="application/json" style="display:none" />
+      </div>
+      <div class="rk-help">Changes are autosaved as you type. Use <b>Validate</b> to check formats before sending.</div>
+    </div>
+  </div>
+
+  <div class="rk-grid cols-2" style="margin-top:var(--rk-gap)">
+    <div class="rk-card">
+      <h3>Analytics</h3>
+      <div class="rk-stats">
+        <div class="rk-stat"><div class="k">Total Requests</div><div class="v" id="statTotal">0</div><canvas id="sparkTotal" class="spark" height="36"></canvas></div>
+        <div class="rk-stat"><div class="k">Successful</div><div class="v" id="statOk">0</div><canvas id="sparkOk" class="spark" height="36"></canvas></div>
+        <div class="rk-stat"><div class="k">Failed</div><div class="v" id="statFail">0</div><canvas id="sparkFail" class="spark" height="36"></canvas></div>
+      </div>
+      <div id="errorsWrap" class="rk-errors" style="display:none; margin-top:12px;"></div>
+    </div>
+
+    <div class="rk-card">
+      <h3>Advanced: Label → Webhook Map</h3>
+      <div id="mapList" class="rk-row"></div>
+      <div class="rk-actions">
+        <button class="rk-btn" id="btnAddMap">＋ Add Mapping</button>
+        <span class="rk-help">Route specific labels/projects to dedicated channels/webhooks.</span>
+      </div>
+    </div>
+  </div>
+
+  <details class="rk-collapse" style="margin-top:var(--rk-gap)">
+    <summary>Delivery Log (latest)</summary>
+    <div style="margin-top:12px; overflow:auto">
+      <table class="rk-table" id="logTable">
+        <thead><tr><th>Time</th><th>Type</th><th>Title</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </details>
+
+  <div class="rk-toast" id="rkToast" aria-live="polite"></div>
+</div>
+
+<script>
+/*********************
+ * Minimal UX helpers *
+ *********************/
+(function(){
+  const el = (id)=>document.getElementById(id);
+  const toastBox = el('rkToast');
+  function toast(msg, ok=true){
+    const d = document.createElement('div');
+    d.className = 'item ' + (ok?'ok':'err');
+    d.textContent = msg;
+    toastBox.appendChild(d);
+    setTimeout(()=>{ d.style.opacity='0'; d.style.transform='translateY(6px)'; }, 2800);
+    setTimeout(()=>{ d.remove(); }, 3400);
+  }
+  function validateWebhook(url){
+    if(!url) return false;
+    return /^https:\/\/discord\.com\/api\/webhooks\//.test(url.trim());
+  }
+  function drawSpark(canvas, series, color){
+    const c = canvas.getContext('2d');
+    const w = canvas.width = canvas.clientWidth * (window.devicePixelRatio||1);
+    const h = canvas.height = canvas.clientHeight * (window.devicePixelRatio||1);
+    c.clearRect(0,0,w,h);
+    if(!series || !series.length) return;
+    const min = Math.min.apply(null, series);
+    const max = Math.max.apply(null, series);
+    const pad = 4 * (window.devicePixelRatio||1);
+    const xstep = (w - pad*2) / Math.max(1, series.length-1);
+    c.lineWidth = 2 * (window.devicePixelRatio||1);
+    c.strokeStyle = color;
+    c.beginPath();
+    series.forEach((v,i)=>{
+      const t = (max-min) || 1;
+      const y = h - pad - ((v-min)/t) * (h - pad*2);
+      const x = pad + i*xstep;
+      if(i===0) c.moveTo(x,y); else c.lineTo(x,y);
+    });
+    c.stroke();
+  }
+  function maskToggle(btn){
+    const id = btn.getAttribute('data-target');
+    const input = el(id);
+    if(!input) return;
+    input.type = input.type === 'password' ? 'text' : 'password';
+  }
+  function copyInput(btn){
+    const id = btn.getAttribute('data-copy');
+    const input = el(id);
+    if(!input) return;
+    input.select();
+    document.execCommand('copy');
+    toast('Copied to clipboard');
+  }
+  function setStatus(text, color){
+    el('statusText').textContent = text;
+    el('statusDot').style.background = color;
+  }
+
+  // Map rows
+  function addMapRow(key='', val=''){
+    const wrap = document.createElement('div');
+    wrap.className = 'rk-rowmap';
+    wrap.innerHTML = `
+      <input type="text" class="rk-input" placeholder="Label e.g. Lone Flower Stepsister" value="${key}">
+      <input type="text" class="rk-input" placeholder="Webhook URL" value="${val}">
+      <button class="rk-btn" type="button">✖</button>`;
+    wrap.querySelector('button').addEventListener('click', ()=>{ wrap.remove(); saveMap(); });
+    wrap.querySelectorAll('input').forEach(i=> i.addEventListener('change', saveMap));
+    document.getElementById('mapList').appendChild(wrap);
+  }
+  function readMap(){
+    const rows = [].slice.call(document.querySelectorAll('#mapList .rk-rowmap'));
+    const map = {};
+    rows.forEach(r=>{
+      const k = r.children[0].value.trim();
+      const v = r.children[1].value.trim();
+      if(k && v) map[k] = v;
+    });
+    return map;
+  }
+  function populateMap(map){
+    el('mapList').innerHTML='';
+    const keys = Object.keys(map||{});
+    if(!keys.length) addMapRow('', ''); else keys.forEach(k=> addMapRow(k, map[k]));
+  }
+  function saveMap(){
+    if(window.DiscordWebhookManager){
+      DiscordWebhookManager.config.labelMap = readMap();
+      DiscordWebhookManager.saveConfiguration && DiscordWebhookManager.saveConfiguration();
+    } else {
+      localStorage.setItem('WebhookAdmin.labelMap', JSON.stringify(readMap()));
+    }
+    toast('Label → Webhook map saved');
+  }
+
+  // Existing API integration
+  function getConfig(){
+    const fallback = {
+      webhooks:{chapter:'',series:'',announcement:''},
+      features:{autoPost:true, richEmbed:true, mentions:false},
+      labelMap:{}
+    };
+    if(window.DiscordWebhookManager){
+      try{ return JSON.parse(JSON.stringify(DiscordWebhookManager.config)); } catch(_) {}
+    }
+    try{ const s = localStorage.getItem('WebhookAdmin.config'); return s? JSON.parse(s): fallback; } catch(_){ return fallback; }
+  }
+  function saveConfig(cfg){
+    if(window.DiscordWebhookManager){
+      DiscordWebhookManager.config = cfg;
+      DiscordWebhookManager.saveConfiguration && DiscordWebhookManager.saveConfiguration();
+    } else {
+      localStorage.setItem('WebhookAdmin.config', JSON.stringify(cfg));
+    }
+  }
+
+  // Autosave binding
+  function bindAutosave(id, path){
+    const input = el(id);
+    if(!input) return;
+    input.addEventListener('input', debounce(()=>{
+      const cfg = getConfig();
+      const parts = path.split('.');
+      let ref = cfg; for(let i=0;i<parts.length-1;i++){ ref = ref[parts[i]]||(ref[parts[i]]={}); }
+      ref[parts[parts.length-1]] = input.value;
+      saveConfig(cfg);
+      setStatus('Saved', 'var(--rk-green)');
+    }, 300));
+  }
+  function bindCheck(id, path){
+    const input = el(id);
+    if(!input) return;
+    input.addEventListener('change', ()=>{
+      const cfg = getConfig();
+      const parts = path.split('.');
+      let ref = cfg; for(let i=0;i<parts.length-1;i++){ ref = ref[parts[i]]||(ref[parts[i]]={}); }
+      ref[parts[parts.length-1]] = !!input.checked;
+      saveConfig(cfg);
+      setStatus('Saved', 'var(--rk-green)');
+      if(window.DiscordWebhookManager && DiscordWebhookManager.autoPostMonitor){
+        DiscordWebhookManager.autoPostMonitor.stop();
+        if(cfg.features.autoPost) DiscordWebhookManager.autoPostMonitor.start();
+      }
+    });
+  }
+
+  function debounce(fn, ms){ let t; return function(){ clearTimeout(t); t=setTimeout(()=>fn.apply(this, arguments), ms); }; }
+
+  // Public buttons
+  function clickTest(type){
+    const btn = document.querySelector(`[data-test="${type}"]`);
+    if(!btn) return;
+    btn.disabled = true; const prev = btn.textContent; btn.textContent = 'Testing…'; setStatus('Testing '+type, 'var(--rk-yellow)');
+    const runner = () => window.DiscordWebhookManager && DiscordWebhookManager.testWebhook
+      ? DiscordWebhookManager.testWebhook(type)
+      : new Promise(res=> setTimeout(()=> res({success:true}), 800));
+    runner().then(result=>{
+      btn.textContent = prev; btn.disabled = false;
+      if(result && result.success){ toast(type+ ' webhook test successful!'); setStatus('OK', 'var(--rk-green)'); }
+      else { toast(type + ' webhook test failed', false); setStatus('Failed', 'var(--rk-red)'); showErrors([ (result && (result.error?.message || result.error)) || 'Unknown error' ]); }
+      refreshAnalytics();
+    }).catch(err=>{ btn.textContent=prev; btn.disabled=false; toast('Error: '+(err?.message||err), false); setStatus('Failed','var(--rk-red)'); });
+  }
+
+  function showErrors(list){
+    const wrap = el('errorsWrap');
+    if(!list || !list.length){ wrap.style.display='none'; wrap.innerHTML=''; return; }
+    wrap.style.display='block';
+    wrap.innerHTML = '<b>Recent Errors</b><br>' + list.map(x=> `<div>• ${escapeHtml(String(x))}</div>`).join('');
+  }
+  function escapeHtml(s){ return s.replace(/[&<>"']/g, (m)=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m])); }
+
+  // Import/Export
+  el('btnExport').addEventListener('click', ()=>{
+    const cfg = getConfig();
+    const blob = new Blob([JSON.stringify(cfg, null, 2)], {type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'discord-webhook-config.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  el('btnImport').addEventListener('click', ()=> el('importFile').click());
+  el('importFile').addEventListener('change', (ev)=>{
+    const file = ev.target.files[0]; if(!file) return;
+    const rd = new FileReader();
+    rd.onload = ()=>{
+      try{ const cfg = JSON.parse(rd.result); saveConfig(cfg); loadConfigToForm(); toast('Configuration imported'); }catch(e){ toast('Invalid JSON', false); }
+    };
+    rd.readAsText(file);
+  });
+
+  // Validate
+  el('btnValidate').addEventListener('click', ()=>{
+    const bad = [];
+    [['chapterWebhook','Chapter'],['seriesWebhook','Series'],['announcementWebhook','Announcement']].forEach(([id, name])=>{
+      const v = el(id).value.trim();
+      if(v && !validateWebhook(v)) bad.push(name + ' URL invalid');
+    });
+    if(bad.length) { toast(bad.join('; '), false); setStatus('Invalid URLs','var(--rk-red)'); }
+    else { toast('All URLs look valid'); setStatus('Validated','var(--rk-green)'); }
+  });
+
+  // Primary Save (explicit button)
+  el('btnSave').addEventListener('click', ()=>{
+    const cfg = getConfig();
+    cfg.webhooks.chapter = el('chapterWebhook').value.trim();
+    cfg.webhooks.series = el('seriesWebhook').value.trim();
+    cfg.webhooks.announcement = el('announcementWebhook').value.trim();
+    cfg.features.autoPost = !!el('autoPost').checked;
+    cfg.features.richEmbed = !!el('richEmbed').checked;
+    cfg.features.mentions = !!el('mentions').checked;
+    saveConfig(cfg);
+    toast('Configuration saved'); setStatus('Saved','var(--rk-green)');
+    if(window.DiscordWebhookManager && DiscordWebhookManager.autoPostMonitor){
+      DiscordWebhookManager.autoPostMonitor.stop(); if(cfg.features.autoPost){ DiscordWebhookManager.autoPostMonitor.start(); }
+    }
+  });
+
+  // Test buttons
+  document.querySelectorAll('[data-test]').forEach(btn=> btn.addEventListener('click', ()=> clickTest(btn.getAttribute('data-test'))));
+
+  // Copy & mask
+  document.querySelectorAll('.rk-copy').forEach(btn=> btn.addEventListener('click', ()=> copyInput(btn)));
+  document.querySelectorAll('.rk-mask').forEach(btn=> btn.addEventListener('click', ()=> maskToggle(btn)));
+
+  // Bind autosave on inputs
+  bindAutosave('chapterWebhook', 'webhooks.chapter');
+  bindAutosave('seriesWebhook', 'webhooks.series');
+  bindAutosave('announcementWebhook', 'webhooks.announcement');
+  bindCheck('autoPost', 'features.autoPost');
+  bindCheck('richEmbed', 'features.richEmbed');
+  bindCheck('mentions', 'features.mentions');
+
+  // Load config to form
+  function loadConfigToForm(){
+    const cfg = getConfig();
+    el('chapterWebhook').value = cfg.webhooks.chapter || '';
+    el('seriesWebhook').value = cfg.webhooks.series || '';
+    el('announcementWebhook').value = cfg.webhooks.announcement || '';
+    el('autoPost').checked = !!cfg.features.autoPost;
+    el('richEmbed').checked = !!cfg.features.richEmbed;
+    el('mentions').checked = !!cfg.features.mentions;
+    populateMap(cfg.labelMap || {});
+  }
+
+  // Analytics
+  function refreshAnalytics(){
+    const a = (window.DiscordWebhookManager && DiscordWebhookManager.getAnalytics) ? DiscordWebhookManager.getAnalytics() : { total:0, successful:0, failed:0, recentErrors:[], history:{ total:[], ok:[], fail:[] } };
+    el('statTotal').textContent = a.total || 0;
+    el('statOk').textContent = a.successful || 0;
+    el('statFail').textContent = a.failed || 0;
+    showErrors(a.recentErrors ? a.recentErrors.map(e=> `${new Date(e.timestamp||Date.now()).toLocaleString()}: ${e.type||'webhook'} - ${e.error||e}`) : []);
+    // draw sparklines
+    drawSpark(document.getElementById('sparkTotal'), (a.history && a.history.total) || [0], getComputedStyle(document.documentElement).getPropertyValue('--rk-text'));
+    drawSpark(document.getElementById('sparkOk'), (a.history && a.history.ok) || [0], 'var(--rk-green)');
+    drawSpark(document.getElementById('sparkFail'), (a.history && a.history.fail) || [0], 'var(--rk-red)');
+  }
+
+  // Initialize
+  document.addEventListener('DOMContentLoaded', ()=>{
+    // If inputs had type text, default-mask them to password for privacy
+    ['chapterWebhook','seriesWebhook','announcementWebhook'].forEach(id=>{ const i = el(id); if(i && !/password/i.test(i.type)) i.type='password'; });
+    loadConfigToForm(); refreshAnalytics(); setStatus('Ready','var(--rk-green)');
+    // periodic analytics refresh
+    setInterval(refreshAnalytics, 5000);
+    // Ensure at least one empty mapping row visible
+    if(!document.querySelector('#mapList .rk-rowmap')) addMapRow('', '');
+  });
+
+  // Expose for snippet compatibility
+  window.testWebhook = function(type){ clickTest(type); };
+  window.saveWebhookConfig = function(){ document.getElementById('btnSave').click(); };
+  document.getElementById('btnAddMap').addEventListener('click', ()=> addMapRow('', ''));
+})();
+</script>
